@@ -56,7 +56,7 @@ jobs:
           mkdir -p "$TOOLCHAIN_DIR"
 
           curl -fL \
-            "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/heads/android16-qpr2-release/clang-r563880c.tar.gz" \
+            "https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/heads/android12-release/clang-r416183b.tar.gz" \
             -o /tmp/clang.tar.gz
 
           tar -xzf /tmp/clang.tar.gz -C "$TOOLCHAIN_DIR"
@@ -75,7 +75,7 @@ jobs:
         env:
           CCACHE_DIR: ${{ env.CCACHE_DIR }}
         run: |
-          ./build.sh --toolchain "${{ github.workspace }}/toolchains/clang-r563880c/bin"
+          ./build.sh --toolchain "${{ github.workspace }}/toolchains/clang-r416183b/bin"
 
       - name: Print ccache stats
         if: always()

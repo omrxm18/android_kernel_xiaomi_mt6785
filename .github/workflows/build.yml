@@ -46,13 +46,13 @@ jobs:
         id: cache-clang
         uses: actions/cache@v4
         with:
-          path: ${{ github.workspace }}/toolchains/clang-r563880c
+          path: ${{ github.workspace }}/toolchains/clang-r416183b
           key: clang-r563880c-v1
 
       - name: Download clang r563880
         if: steps.cache-clang.outputs.cache-hit != 'true'
         run: |
-          TOOLCHAIN_DIR="${{ github.workspace }}/toolchains/clang-r563880c"
+          TOOLCHAIN_DIR="${{ github.workspace }}/toolchains/clang-r416183b"
           mkdir -p "$TOOLCHAIN_DIR"
 
           curl -fL \
@@ -63,7 +63,7 @@ jobs:
 
       - name: Verify toolchain
         run: |
-          "${{ github.workspace }}/toolchains/clang-r563880c/bin/clang" --version
+          "${{ github.workspace }}/toolchains/clang-r416183b/bin/clang" --version
 
       - name: download build.sh
         run: wget -O build.sh https://raw.githubusercontent.com/omrxm18/android_kernel_xiaomi_mt6785/refs/heads/A17-lineage/build.sh
